@@ -4,10 +4,11 @@ use axum::{routing::get, Router};
 async fn main() {
     let app = Router::new().route("/health", get(|| async { "ok" }));
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".into());
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{port}"))
         .await
-        .expect("port 3000 is busy");
+        .expect("could not bind port");
 
-    println!("listening on http://127.0.0.1:3000");
+    println!("listening on port {port}");
     axum::serve(listener, app).await.expect("server failed");
 }
