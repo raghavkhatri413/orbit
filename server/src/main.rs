@@ -10,6 +10,7 @@ async fn db_health(State(db): State<PgPool>) -> (StatusCode, &'static str) {
 
 #[tokio::main]
 async fn main() {
+    dotenvy::dotenv().ok();
     let url = std::env::var("DATABASE_URL").expect("DATABASE_URL not set");
     let db = PgPoolOptions::new()
         .max_connections(5)

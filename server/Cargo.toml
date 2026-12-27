@@ -7,3 +7,4 @@ edition = "2024"
 axum = "0.8.9"
 sqlx = { version = "0.8.6", features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres"] }
 tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "net"] }
+dotenvy = "0.15"
