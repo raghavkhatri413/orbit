@@ -18,6 +18,11 @@ async fn main() {
         .await
         .expect("could not connect to database");
 
+    sqlx::migrate!()
+        .run(&db)
+        .await
+        .expect("migration failed");
+
     let app = Router::new()
         .route("/health", get(|| async { "ok" }))
         .route("/health/db", get(db_health))
